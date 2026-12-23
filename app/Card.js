@@ -4,7 +4,7 @@ import { en, ko } from './fonts';
 
 const SRC = { box: '/music/musicbox.mp3', calm: '/music/calm.mp3' };
 
-export default function Card({ name, msg, music = 'box', preview = false }) {
+export default function Card({ name, msg, music = 'box', look = 'small', preview = false }) {
   const host = useRef(null), foot = useRef(null), api = useRef(null), audio = useRef(null);
   const latest = useRef(name);
   const [ready, setReady] = useState(false);
@@ -28,7 +28,7 @@ export default function Card({ name, msg, music = 'box', preview = false }) {
     (async () => {
       try {
         const [[{ createCard }, art]] = await Promise.all([
-          import('../lib/scene').then(async (m) => [m, await m.loadArt()]),
+          (look === 'wide' ? import('../lib/sceneWide') : import('../lib/scene')).then(async (m) => [m, await m.loadArt()]),
           document.fonts.load(`60px ${en.style.fontFamily}`, 'Merry Christmas'),
           document.fonts.load(`60px ${ko.style.fontFamily}`, latest.current || '우리 어린이집'),
         ]);
@@ -42,6 +42,7 @@ export default function Card({ name, msg, music = 'box', preview = false }) {
       } catch (e) { console.error(e); if (!dead) setFail(true); }
     })();
     return () => { dead = true; api.current?.dispose(); api.current = null; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // 이름을 고치면 표지·이름표도 바로 바뀐다
@@ -76,7 +77,7 @@ export default function Card({ name, msg, music = 'box', preview = false }) {
 
   return (
     <div className={`card ${preview ? 'is-preview' : ''} is-${fail ? 'open' : state}`}>
-      <div ref={host} className="stage" role="img" aria-label="종이 조각이 하나씩 일어서며 아이들이 탄 회전목마와 기차, 대관람차, 산타가 움직이는 입체카드" />
+      <div ref={host} className="stage" role="img" aria-label="종이 조각이 하나씩 일어서며 아이들이 탄 회전목마와 기차, 대관람차, 산타가 움직이는 크리스마스 마을 입체카드" />
       {!ready && !fail && <p className="wait">카드를 꺼내고 있어요</p>}
       {fail && <p className="wait">이 기기에서는 입체카드를 보여 드릴 수 없어요. 크롬이나 사파리로 열어 주세요.</p>}
       {ready && state === 'closed' && (
