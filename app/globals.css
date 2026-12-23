@@ -12,6 +12,9 @@ button { cursor: pointer; }
 .is-preview .stage { touch-action: pan-y; }
 .stage canvas { display: block; }
 .wait { position: absolute; inset: 45% 24px auto; text-align: center; margin: 0; font-size: 18px; }
+.still { position: absolute; left: 0; top: 64px; width: 100%; height: calc(100% - 64px - 220px); object-fit: contain; }
+.why { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 10px; opacity: .55; }
+.outside { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; padding: 9px 14px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; }
 .hint { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; padding: 13px 24px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(7, 29, 25, .7); color: var(--cream); font-size: 17px; animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { box-shadow: 0 0 0 9px rgba(226, 179, 85, .16); } }
 .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 20px max(26px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s; }
