@@ -12,13 +12,15 @@ button { cursor: pointer; }
 .is-preview .stage { touch-action: pan-y; }
 .stage canvas { display: block; }
 .wait { position: absolute; inset: 45% 24px auto; text-align: center; margin: 0; font-size: 18px; }
-.still { position: absolute; left: 0; top: 64px; width: 100%; height: calc(100% - 64px - 220px); object-fit: contain; }
+.still { position: absolute; left: 0; top: 64px; width: 100%; height: calc(100% - 64px - max(220px, var(--foot, 220px))); object-fit: contain; }
 .why { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 10px; opacity: .55; }
 .outside { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; padding: 9px 14px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; }
 .hint { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; padding: 13px 24px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(7, 29, 25, .7); color: var(--cream); font-size: 17px; animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { box-shadow: 0 0 0 9px rgba(226, 179, 85, .16); } }
 .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 20px max(26px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s; }
+.foot { max-height: calc(42% - 8px); overflow: hidden; }
 .is-open .foot { opacity: 1; transform: none; }
+.is-open .foot.is-long { overflow-y: auto; pointer-events: auto; }
 .msg { margin: 0; white-space: pre-line; font-size: clamp(22px, 6.2vw, 34px); line-height: 1.38; text-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
 .from { margin: 10px 0 0; font-size: clamp(19px, 5.2vw, 27px); color: var(--gold); }
 .tools { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 8px; }
@@ -30,6 +32,7 @@ button { cursor: pointer; }
 .lead { margin: 0 0 24px; line-height: 1.65; }
 .form > label, legend { font-size: 16px; font-weight: 700; margin-bottom: 8px; padding: 0; }
 .form input:not([type=radio]), textarea { width: 100%; padding: 13px 14px; margin-bottom: 20px; border: 1.5px solid #cbb48e; border-radius: 10px; background: #fffdf8; color: var(--ink); font-size: 18px; line-height: 1.5; resize: vertical; }
+.count { margin: -14px 0 20px; font-size: 14px; color: #75634f; }
 .form input::placeholder { color: #857360; }
 fieldset { border: 0; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 fieldset label { display: flex; align-items: center; gap: 7px; min-height: 32px; cursor: pointer; }

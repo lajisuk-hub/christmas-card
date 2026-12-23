@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Card from './Card';
 import { ko } from './fonts';
+import { MSG_MAX } from '../lib/limits';
 
 const MSG = '크리스마스\n아이들과 즐거운 하루 보내세요!';
 
@@ -55,7 +56,8 @@ export default function Maker({ only, start }) {
         <label htmlFor="n">어린이집 이름</label>
         <input id="n" value={name} maxLength={24} disabled={busy} placeholder="예: 해오라기어린이집" onChange={change('name')} />
         <label htmlFor="m">카드 밑에 들어갈 인사말</label>
-        <textarea id="m" rows={3} maxLength={120} disabled={busy} value={msg} onChange={change('msg')} />
+        <textarea id="m" rows={msg.length > 90 ? 8 : 4} maxLength={MSG_MAX} disabled={busy} value={msg} onChange={change('msg')} aria-describedby="mc" />
+        <p id="mc" className="count">{msg.length} / {MSG_MAX}자 (글이 길면 글씨가 조금 작아져요)</p>
         <fieldset>
           <legend>음악</legend>
           <label><input type="radio" name="mu" value="box" checked={music === 'box'} onChange={change('music')} /> 오르골 소리</label>

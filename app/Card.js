@@ -88,13 +88,23 @@ export default function Card({ name, msg, music = 'box', look = 'small', preview
     return () => clearTimeout(t);
   }, [name, ready]);
 
-  // 아래 인사말 높이만큼 카드 자리를 비워 둔다
+  // 인사말이 길면 화면의 42%를 넘지 않게 글씨를 줄이고, 그 높이만큼 카드 자리를 비워 둔다
   useEffect(() => {
-    if (!ready || !foot.current) return undefined;
-    const ro = new ResizeObserver(() => api.current?.setBottom({ open: (foot.current?.offsetHeight || 170) + 8 }));
-    ro.observe(foot.current);
+    const f = foot.current, box = f?.parentElement, m = f?.firstElementChild;
+    if (!f) return undefined;
+    const fit = () => {
+      const max = box.clientHeight * 0.42 - 8;
+      m.style.fontSize = '';
+      let px = parseFloat(getComputedStyle(m).fontSize);
+      while (f.scrollHeight > max && px > 15) { px = Math.max(15, px - 1); m.style.fontSize = `${px}px`; }
+      f.classList.toggle('is-long', f.scrollHeight > f.clientHeight + 1); // 그래도 넘치면 밀어서 읽는다
+      box.style.setProperty('--foot', `${f.offsetHeight}px`);
+      api.current?.setBottom({ open: (f.offsetHeight || 170) + 8 });
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(f); ro.observe(box); fit();
     return () => ro.disconnect();
-  }, [ready]);
+  }, [ready, fail, msg, name]);
 
   useEffect(() => {
     const vis = () => { if (document.hidden) audio.current?.pause(); else if (sound) audio.current?.play().catch(() => {}); };
