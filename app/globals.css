@@ -1,0 +1,54 @@
+:root { --night: #0d2f28; --deep: #071d19; --cream: #fff3dc; --gold: #e2b355; --red: #b3202c; --ink: #2c211c; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--deep); color: var(--cream); word-break: keep-all; -webkit-tap-highlight-color: transparent; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.full { height: 100vh; height: 100dvh; }
+.card { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #1f5a4b 0%, var(--night) 48%, var(--deep) 100%); }
+.stage { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.is-preview .stage { touch-action: pan-y; }
+.stage canvas { display: block; }
+.wait { position: absolute; inset: 45% 24px auto; text-align: center; margin: 0; font-size: 18px; }
+.hint { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); white-space: nowrap; padding: 13px 24px; border-radius: 999px; border: 1.5px solid var(--gold); background: rgba(7, 29, 25, .7); color: var(--cream); font-size: 17px; animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 9px rgba(226, 179, 85, .16); } }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 20px max(26px, env(safe-area-inset-bottom)); text-align: center; pointer-events: none; opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s; }
+.is-open .foot { opacity: 1; transform: none; }
+.msg { margin: 0; white-space: pre-line; font-size: clamp(22px, 6.2vw, 34px); line-height: 1.38; text-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+.from { margin: 10px 0 0; font-size: clamp(19px, 5.2vw, 27px); color: var(--gold); }
+.tools { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 8px; }
+.tools button { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 243, 220, .4); background: rgba(7, 29, 25, .6); color: var(--cream); font-size: 14px; }
+
+.maker { display: grid; grid-template-columns: minmax(340px, 430px) 1fr; min-height: 100vh; }
+.form { background: var(--cream); color: var(--ink); padding: 44px 34px 28px; display: flex; flex-direction: column; }
+.form h1 { margin: 0 0 8px; font-size: 34px; font-weight: 400; color: var(--red); }
+.lead { margin: 0 0 24px; line-height: 1.65; }
+.form > label, legend { font-size: 16px; font-weight: 700; margin-bottom: 8px; padding: 0; }
+.form input:not([type=radio]), textarea { width: 100%; padding: 13px 14px; margin-bottom: 20px; border: 1.5px solid #cbb48e; border-radius: 10px; background: #fffdf8; color: var(--ink); font-size: 18px; line-height: 1.5; resize: vertical; }
+.form input::placeholder { color: #857360; }
+fieldset { border: 0; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+fieldset label { display: flex; align-items: center; gap: 7px; min-height: 32px; cursor: pointer; }
+fieldset input { width: 19px; height: 19px; accent-color: var(--red); margin: 0; }
+.main, .sub { width: 100%; padding: 15px; border-radius: 10px; font-size: 18px; }
+.main { border: 0; background: var(--red); color: #fff; }
+.main:hover { background: #981822; }
+.main:disabled { opacity: .6; }
+.sub { margin-top: 8px; border: 1.5px solid var(--red); background: transparent; color: var(--red); }
+.err { color: var(--red); font-weight: 700; margin: 12px 0 0; }
+.done { border-top: 2px solid var(--gold); padding-top: 18px; }
+.done p { margin: 0 0 6px; font-size: 18px; }
+.done p[role=status] { margin-top: 12px; font-size: 16px; }
+.done a { display: block; margin-bottom: 14px; color: #17604a; font-size: 18px; overflow-wrap: anywhere; }
+.credit { margin: auto 0 0; padding-top: 28px; font-size: 12.5px; color: #75634f; line-height: 1.5; }
+.view { position: sticky; top: 0; height: 100vh; }
+.missing { min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 24px; }
+
+@media (max-width: 860px) {
+  .maker { display: flex; flex-direction: column; }
+  .view { position: relative; height: 82vh; height: 82svh; }
+  .form { padding: 30px 20px 24px; }
+  .form h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } .foot { transition: none; } }
