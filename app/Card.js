@@ -27,14 +27,14 @@ export default function Card({ name, msg, music = 'box', preview = false }) {
     let dead = false;
     (async () => {
       try {
-        const [{ createCard }] = await Promise.all([
-          import('../lib/scene'),
+        const [[{ createCard }, art]] = await Promise.all([
+          import('../lib/scene').then(async (m) => [m, await m.loadArt()]),
           document.fonts.load(`60px ${en.style.fontFamily}`, 'Merry Christmas'),
           document.fonts.load(`60px ${ko.style.fontFamily}`, latest.current || '우리 어린이집'),
         ]);
         if (dead) return;
         const c = createCard(host.current, {
-          name: latest.current, fonts: { en: en.style.fontFamily, ko: ko.style.fontFamily }, onOpened: () => setState('open'),
+          name: latest.current, art, fonts: { en: en.style.fontFamily, ko: ko.style.fontFamily }, onOpened: () => setState('open'),
         });
         c.onTap = () => openRef.current();
         api.current = c;
@@ -76,7 +76,7 @@ export default function Card({ name, msg, music = 'box', preview = false }) {
 
   return (
     <div className={`card ${preview ? 'is-preview' : ''} is-${fail ? 'open' : state}`}>
-      <div ref={host} className="stage" role="img" aria-label="크리스마스 트리를 돌며 춤추는 아이들과 기차, 산타가 움직이는 오르골 입체카드" />
+      <div ref={host} className="stage" role="img" aria-label="종이 조각이 하나씩 일어서며 아이들이 탄 회전목마와 기차, 대관람차, 산타가 움직이는 입체카드" />
       {!ready && !fail && <p className="wait">카드를 꺼내고 있어요</p>}
       {fail && <p className="wait">이 기기에서는 입체카드를 보여 드릴 수 없어요. 크롬이나 사파리로 열어 주세요.</p>}
       {ready && state === 'closed' && (

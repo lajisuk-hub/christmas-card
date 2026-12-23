@@ -10,7 +10,7 @@ export async function generateMetadata({ params }) {
   if (!c) return { title: '크리스마스 카드' };
   const title = `${c.name}에서 크리스마스 카드가 도착했어요`;
   const description = '글자를 누르면 오르골이 펼쳐져요.';
-  return { title, description, robots: { index: false }, openGraph: { title, description, images: [{ url: '/og.jpg', width: 1200, height: 630 }] } };
+  return { title, description, robots: { index: false }, openGraph: { title, description, images: [{ url: '/og2.jpg', width: 1200, height: 630 }] } };
 }
 
 export default async function Page({ params }) {
